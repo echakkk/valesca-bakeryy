@@ -1,0 +1,15 @@
+# Aktifkan mod_rewrite
+RewriteEngine On
+
+# Aturan untuk mengarahkan permintaan ke file PHP
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.*)/?$ $1.php [L]
+
+# Aktifkan kompresi Gzip
+<IfModule mod_deflate.c>
+    # Kompresi untuk teks, HTML, JavaScript, CSS, XML, dan font
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/x-javascript application/json application/xml
+
+    # Jangan kompresi file yang sudah terkompresi
+    SetEnvIfNoCase Request_URI \.(?:gif|jpe?g|png|zip|gz|bz2|pdf)$ no-gzip dont-vary
+</IfModule>
